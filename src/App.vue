@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch } from "vue";
+import { ref, onMounted, onUnmounted, watch, computed } from "vue";
 import { useLocalStorage } from "./composables/useLocalStorage";
 import { usePrizes } from "./composables/usePrizes";
 import { useDrawHistory } from "./composables/useDrawHistory";
@@ -19,13 +19,21 @@ import OrganizerPanel from "./components/OrganizerPanel.vue";
 const winnerName = useLocalStorage("nyf-winner", "Мария Иванова"),
   organizer = ref(false),
   celebrating = ref(false),
-  lastPrize = useLocalStorage<Prize | undefined>("nyf-last-prize", undefined);
+  lastPrize = useLocalStorage<Pick<Prize, "id" | "name"> | undefined>(
+    "nyf-last-prize",
+    undefined,
+  );
 const { prizes, total, choose, consume, reset } = usePrizes();
 const { history, add, clear } = useDrawHistory();
 const sound = useSound();
 const soundEnabled = sound.enabled;
 const wheel = usePrizeWheel();
 const { spinning, winning, offset } = wheel;
+const displayedPrize = computed(
+  () =>
+    winning.value ??
+    prizes.value.find((prize) => prize.id === lastPrize.value?.id),
+);
 let celebrationTimer = 0;
 const lastIndex = prizes.value.findIndex(
   (prize) => prize.id === lastPrize.value?.id,
@@ -44,7 +52,7 @@ async function spin() {
   if (!completed) return;
   consume(selected.id);
   add(winnerName.value, selected.name);
-  lastPrize.value = selected;
+  lastPrize.value = { id: selected.id, name: selected.name };
   sound.fanfare();
   celebrating.value = true;
   celebrationTimer = window.setTimeout(() => (celebrating.value = false), 3000);
@@ -108,7 +116,7 @@ watch(
           @spin="spin"
         />
       </section>
-      <PrizeResult :prize="winning || lastPrize" @next="next" />
+      <PrizeResult :prize="displayedPrize" @next="next" />
     </main>
     <button
       class="settings"
@@ -118,6 +126,7 @@ watch(
     >
       ⚙</button
     ><OrganizerPanel
+      v-if="organizer"
       :open="organizer"
       :name="winnerName"
       :prizes="prizes"
