@@ -28,7 +28,7 @@ watch(
         :alt="prize?.name || 'Подарок-сюрприз'"
       /><small v-if="!prize">?</small>
     </div>
-    <h3>{{ prize?.name || "Подарок ждёт вас" }}</h3>
+    <h3 v-if="prize">{{ prize.name }}</h3>
     <button v-if="prize" class="next-button" @click="$emit('next')">
       Следующий
     </button>

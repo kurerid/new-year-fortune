@@ -460,6 +460,7 @@ input {
   right: -28px;
 }
 .spin-button {
+  position: relative;
   border: 5px solid #b22127;
   border-radius: 50px;
   padding: 11px 43px 13px;
@@ -804,6 +805,7 @@ input {
   box-shadow: 0 4px 4px #4778a355;
 }
 .spin-button {
+  position: relative;
   background: linear-gradient(
     #fff 0 5px,
     #fb5952 6px 15%,
@@ -880,4 +882,281 @@ input {
   font-family: "New Year Script";
   src: url("/art/title.woff2") format("woff2");
   font-display: swap;
+}
+
+// Final desktop composition.  The wheel stays dominant while all three columns
+// remain inside the 16:9 frame down to the presentation laptop breakpoint.
+.page-header {
+  height: 22%;
+  min-height: 154px;
+  padding-top: 14px;
+}
+.game-layout {
+  height: calc(78% - 14px);
+  grid-template-columns: minmax(210px, 0.72fr) minmax(480px, 1.5fr) minmax(
+      220px,
+      0.82fr
+    );
+  gap: clamp(15px, 2.2vw, 42px);
+  padding: 0 clamp(24px, 4.5vw, 86px) 3.3vh;
+}
+.wheel-column {
+  gap: 12px;
+  justify-content: flex-start;
+  padding-top: 0;
+}
+.wheel-shell {
+  width: clamp(500px, 32.3vw, 690px);
+  height: clamp(535px, 36.5vw, 760px);
+  padding: 22px 23px;
+  border: 8px solid #effbff;
+  border-radius: 52px;
+  background: linear-gradient(
+    110deg,
+    #254f8b 0%,
+    #eaffff 13%,
+    #7da6d4 27%,
+    #f3ffff 53%,
+    #2c619e 100%
+  );
+  box-shadow:
+    inset 0 0 0 8px #366da9,
+    inset 0 0 28px 10px #12396f,
+    0 16px 18px #183e756b,
+    0 0 26px #d5f7ff8c;
+}
+.wheel-shell::before {
+  left: 28px;
+  right: 28px;
+  top: -15px;
+  height: 34px;
+  box-shadow:
+    0 5px 8px #376aa67a,
+    inset 0 3px 7px #fff;
+}
+.wheel-window {
+  border-radius: 31px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+}
+.wheel-item {
+  height: 14.285714%;
+  gap: 21px;
+  font-size: clamp(19px, 1.45vw, 28px);
+  border-bottom: 2px solid #bdd2e8;
+}
+.wheel-item img {
+  width: 68px;
+  height: 68px;
+}
+.wheel-item.focus {
+  filter: brightness(1.12) saturate(1.13);
+  text-shadow:
+    0 1px #fff,
+    0 0 12px #fff;
+}
+.focus-frame {
+  left: 10px;
+  right: 10px;
+  border-width: 4px;
+  border-radius: 24px;
+  box-shadow:
+    0 0 12px 3px #fff inset,
+    0 0 18px #df4334,
+    0 5px 10px #143f7f55;
+}
+.pointer {
+  top: calc(50% - 29px);
+  font-size: 64px;
+  filter: drop-shadow(0 5px 2px #7b1d28);
+}
+.pointer.left {
+  left: -40px;
+}
+.pointer.right {
+  right: -40px;
+}
+.spin-button {
+  min-width: 290px;
+  padding: 12px 48px 16px;
+  border-width: 6px;
+  border-radius: 56px;
+  box-shadow:
+    inset 0 5px #ffb5ad,
+    inset 0 -5px #85151e,
+    0 8px 0 #7d1b25,
+    0 13px 16px #294b7f8c;
+}
+.result-card {
+  width: min(360px, 100%);
+  min-height: 390px;
+  padding: 55px 32px 22px;
+}
+.result-image {
+  height: 195px;
+}
+.result-image img {
+  height: 170px;
+  width: 225px;
+}
+.winner-col {
+  padding-top: 9%;
+}
+.wood-board {
+  width: min(330px, 100%);
+}
+.logo,
+.title {
+  position: relative;
+  z-index: 4;
+}
+.logo {
+  position: absolute;
+}
+.garland:before,
+.garland:after {
+  width: 30%;
+}
+.garland span:nth-child(n + 6):nth-child(-n + 15) {
+  visibility: hidden;
+}
+.wheel-column {
+  position: relative;
+  left: clamp(0px, 1.3vw, 26px);
+}
+.focus-frame {
+  height: calc((100% - 60px) / 7);
+  top: calc(50% - ((100% - 60px) / 14));
+}
+.pointer {
+  top: calc(50% - 39px);
+}
+.wheel-shell::before {
+  background:
+    radial-gradient(ellipse at 20% 80%, #d1edff 0 9%, transparent 10%),
+    radial-gradient(ellipse at 48% 100%, #c6e6fa 0 11%, transparent 12%),
+    radial-gradient(ellipse at 78% 84%, #d8f3ff 0 10%, transparent 11%),
+    linear-gradient(#fff 12%, #e8f8ff 58%, #c4e7f8);
+}
+.spin-button::before {
+  content: "";
+  position: absolute;
+  inset: 5px 18px auto;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff9;
+  pointer-events: none;
+}
+.result-card h3 {
+  position: relative;
+  z-index: 2;
+  margin-top: -14px;
+}
+@media (max-width: 1450px) {
+  .page-header {
+    height: 23%;
+  }
+  .game-layout {
+    height: calc(77% - 12px);
+    grid-template-columns: minmax(190px, 0.72fr) minmax(460px, 1.3fr) minmax(
+        200px,
+        0.75fr
+      );
+    padding-inline: 3vw;
+    gap: 18px;
+  }
+  .wheel-shell {
+    width: clamp(460px, 36vw, 550px);
+    height: min(clamp(420px, 39vw, 590px), calc(77vh - 132px));
+  }
+  .result-card {
+    width: min(310px, 100%);
+    min-height: 345px;
+    padding: 47px 24px 18px;
+  }
+  .result-image {
+    height: 165px;
+  }
+  .result-image img {
+    height: 145px;
+    width: 190px;
+  }
+  .spin-button {
+    min-width: 250px;
+  }
+  .wheel-item img {
+    width: 55px;
+    height: 55px;
+  }
+  .wheel-item {
+    font-size: clamp(16px, 1.55vw, 22px);
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 851px) {
+  .game-layout {
+    grid-template-columns: minmax(175px, 0.7fr) minmax(430px, 1.25fr) minmax(
+        180px,
+        0.7fr
+      );
+    gap: 10px;
+    padding-inline: 2vw;
+  }
+  .pointer {
+    font-size: 54px;
+  }
+  .pointer.left {
+    left: 0;
+  }
+  .pointer.right {
+    right: 0;
+  }
+  .result-card {
+    width: min(275px, 100%);
+  }
+}
+
+// Mobile rules follow the compact desktop breakpoint so they retain their own width.
+@media (max-width: 850px) {
+  .logo {
+    position: absolute;
+  }
+  .wheel-column {
+    left: 0;
+    padding-top: 0;
+  }
+  .wheel-shell {
+    width: min(92vw, 440px);
+    height: 420px;
+  }
+  .game-layout {
+    grid-template-columns: 1fr;
+    padding-inline: 20px;
+  }
+  .result-card {
+    width: min(320px, 100%);
+    min-height: 300px;
+    padding: 48px 28px 18px;
+  }
+  .result-image {
+    height: 165px;
+  }
+  .result-image img {
+    height: 145px;
+    width: 190px;
+  }
+  .pointer {
+    top: calc(50% - 31px);
+  }
+  .pointer.left {
+    left: 2px;
+  }
+  .pointer.right {
+    right: 2px;
+  }
 }
